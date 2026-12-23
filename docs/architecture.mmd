@@ -1,0 +1,26 @@
+flowchart TB
+    U["User: CSV file + request in natural language<br/>(CLI or web UI: only these two inputs)"] --> M
+
+    subgraph MAIN["main agent (parent session)"]
+      M["LLM: interpret request, plan,<br/>write assignments, evaluate results,<br/>write report"]
+    end
+
+    M -->|"delegate_task:<br/>new isolated session"| A
+    M -->|"delegate_task:<br/>new isolated session"| W
+
+    subgraph AN["data_analyst (child session)"]
+      A["LLM"] --> AT["pandas calculations<br/>matplotlib charts (PNG)"]
+    end
+
+    subgraph RE["web_researcher (child session)"]
+      W["LLM"] --> WT["web_search (Tavily)<br/>fetch_page"]
+    end
+
+    AT -->|"submit_analysis:<br/>validated structured result"| M
+    WT -->|"submit_research:<br/>validated structured result"| M
+
+    M -->|"write_section, save_report"| V["Verification: every number computed,<br/>every link from search, every chart exists"]
+    V --> O[("report.html (charts embedded)<br/>report.md + charts/")]
+
+    LOG[("delegation_log.jsonl:<br/>session IDs, parent IDs, assignments,<br/>tool calls, statuses, results")]
+    M -.->|"every session is logged"| LOG

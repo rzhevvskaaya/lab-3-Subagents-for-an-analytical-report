@@ -1,0 +1,24 @@
+# core
+pandas>=2.1
+numpy>=1.26
+matplotlib>=3.8
+pydantic>=2.6
+pyyaml>=6.0
+requests>=2.31
+beautifulsoup4>=4.12
+markdown>=3.5
+python-dotenv>=1.0
+
+# LLM access (DeepSeek via its OpenAI-compatible API)
+langchain-core>=0.3
+langchain-openai>=0.3
+
+# web search fallback without an API key (used when TAVILY_API_KEY is not set)
+ddgs>=9.0
+
+# optional
+pypdf>=4.0
+streamlit>=1.35
+
+# tests
+pytest>=8.0

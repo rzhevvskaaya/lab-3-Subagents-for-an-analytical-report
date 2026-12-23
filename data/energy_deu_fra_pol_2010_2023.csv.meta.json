@@ -1,0 +1,53 @@
+{
+  "source_name": "Our World in Data - Energy dataset (owid/energy-data)",
+  "source_url": "https://owid-public.owid.io/data/energy/owid-energy-data.csv",
+  "repository": "https://github.com/owid/energy-data",
+  "codebook": "https://github.com/owid/energy-data/blob/master/owid-energy-codebook.csv",
+  "download_date_utc": "2026-12-21",
+  "download_note": "downloaded by data/prepare_data.py",
+  "raw_sha256": "77b3db513f02f5fffb69fe02832907ce70b01d3906fc2c5dd40fa47e3ee7d0f3",
+  "countries_iso3": [
+    "DEU",
+    "FRA",
+    "POL"
+  ],
+  "period": "2010-2023",
+  "rows": 42,
+  "columns": [
+    "country",
+    "iso_code",
+    "year",
+    "electricity_generation",
+    "coal_share_elec",
+    "gas_share_elec",
+    "nuclear_share_elec",
+    "renewables_share_elec",
+    "oil_share_elec",
+    "hydro_share_elec",
+    "wind_share_elec",
+    "solar_share_elec",
+    "fossil_share_elec",
+    "low_carbon_share_elec",
+    "coal_electricity",
+    "gas_electricity",
+    "nuclear_electricity",
+    "renewables_electricity",
+    "wind_electricity",
+    "solar_electricity",
+    "electricity_demand",
+    "net_elec_imports",
+    "carbon_intensity_elec",
+    "per_capita_electricity",
+    "population"
+  ],
+  "units": {
+    "electricity_generation": "TWh",
+    "*_share_elec": "% of electricity generation",
+    "*_electricity": "TWh",
+    "electricity_demand": "TWh",
+    "net_elec_imports": "TWh",
+    "carbon_intensity_elec": "gCO2 per kWh",
+    "per_capita_electricity": "kWh per person",
+    "population": "people"
+  }
+}
